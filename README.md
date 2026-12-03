@@ -9,7 +9,7 @@ The setup assumes an OpenCode Go subscription and that this repo is the folder `
 - `AGENTS.md`: how work is done in every project, and the list of projects.
 - `.opencode/opencode.jsonc`: the default agent, the fallback model, and the skills hidden from every agent.
 - `.opencode/agents/`: one file per role. Each file's `model:` line decides which model runs it, and its `permissions` decide which skills it sees.
-- `.opencode/commands/`: `/build`, `/final-review` and `/impeccable`.
+- `.opencode/commands/`: `/build`, `/quick`, `/final-review` and `/impeccable`.
 - `.agents/skills/`: Matt Pocock's skills. `.opencode/skills/`: impeccable, and any skill of my own. opencode reads both folders from every project below.
 - `<project>/AGENTS.md`: rules for a project whose folder is not itself a repo.
 - `THIRD-PARTY.md` and `licenses/`: where the copied skills come from and how to update them.
@@ -24,6 +24,8 @@ The `.gitignore` ignores everything in the folder except those files, so the pro
 4. **Review.** `/final-review` reads the whole branch on a stronger model before the pull request.
 
 A small change skips steps 1 and 2: `/build <what you want>`.
+
+A trivial change skips the loop. The planner hands an edit it can state in three lines, with no new test and nothing to decide, straight to the coder: no scout, no brief file, no reviewer. `/quick <the change>` goes one step further and starts the coder without the planner. Both still work on a branch in a worktree and run the project's checks.
 
 Design work goes to the `designer`, which runs on its own model and works through impeccable: `/impeccable <request>`, or switch to the designer agent for a longer session. A new page or a visible redesign gets three or four options to pick from before anything is built.
 
@@ -40,7 +42,21 @@ Create `.opencode/skills/<name>/SKILL.md` with `name` and `description` in its f
 
 ## Changing models
 
-Edit the `model:` line in the agent's file, or the two entries in `.opencode/opencode.jsonc`. Nothing else names a model, apart from `/final-review`, which pins its own.
+Edit the `model:` line in the agent's file, or the two entries in `.opencode/opencode.jsonc`. Two commands pin their own: `/final-review`, and `/build`, which runs the planner at low reasoning effort (`#low`).
+
+`/build` leaves its session at low effort. Start a new session to plan a feature, or switch the variant back.
+
+## What a change costs
+
+The planner runs on the dearest model here, and in the first full run it was 13 of the 15 cents. So the planner's requests decide the bill. Measured on a toy repo on 2026-12-03, from each run's token counts at Go's listed prices:
+
+| Path | Planner requests | Cost |
+| --- | --- | --- |
+| `/build`, small change | 8 | about 7 cents |
+| Trivial change through the planner | 3 | about 4 cents |
+| `/quick` | 1 | under 1 cent |
+
+`opencode stats --days 0 --models` shows the day's tokens and steps per model. On Go it shows no cost; the Go console does.
 
 ## Installing on another machine
 
