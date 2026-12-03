@@ -13,7 +13,8 @@ In a session started here, read a project's rules before touching it.
 ## How work is done
 
 - **Branch and worktree.** Change code on a branch, in a git worktree. A project's main checkout stays on its default branch. Worktrees go where the project's rules say, or in `~/Projects/.worktrees/<project>-<slug>/`.
-- **Tickets.** Planned work is written as ticket files before it is built: `specs/<feature>/issues/NN-<slug>.md` in the project's top folder, unless its rules name another place.
+- **Tickets.** Specs and tickets live in the project's tracker. A repo's `docs/agents/issue-tracker.md` says which tracker; a repo without one gets it from `@setup-matt-pocock-skills`, run once.
+- **Briefs.** Before a ticket is built, the planner writes the coder a brief: `.scratch/<feature>/briefs/NN-<slug>.md` in the project's top folder, unless its rules name another place.
 - **Done.** A change is done when the project's checks pass, run by you in this session. The project's rules list them. Where they do not, take them from its CI workflow or package scripts and say which you ran. Report each command with the last lines of its output, and a check you did not run as "not run".
 - **Pull requests.** Open the pull request and stop there. The user merges, deploys and runs every production command. Hand those over as commands to run.
-- **New UI.** Before building a new page or a visible redesign, show the user three or four options for each surface and wait for the pick. Build them in the running app behind a query param, screenshot them, and look at every screenshot before showing it. Give each option its own concept, carried through every control. Include the current build as one option when one exists.
+- **New UI.** Before building a new page or a visible redesign, show the user three or four options for each surface and wait for the pick. Produce them with the `impeccable` skill's own flow, and look at every option rendered before showing it. Give each option its own concept, carried through every control. When the surface already exists, build the options in the running app and include the current build as one of them.

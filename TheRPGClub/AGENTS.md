@@ -6,7 +6,7 @@ This folder holds three git repos. The folder itself is not a repo; this file is
 - `www/`: Next.js website.
 - `bot/`: Discord bot (TypeScript, discordx).
 - `worktrees/<repo>-<slug>/`: one git worktree per branch in progress. The `api/`, `www/` and `bot/` checkouts stay on `main`.
-- `specs/<feature>/`: working papers for a feature. Tickets are `specs/<feature>/issues/NN-<repo>-<slug>.md`, one repo per ticket.
+- `specs/<feature>/`: working papers for a feature. Ticket drafts are `specs/<feature>/issues/NN-<repo>-<slug>.md`, one repo per ticket, and briefs are `specs/<feature>/briefs/NN-<repo>-<slug>.md`.
 
 Each repo's own `AGENTS.md` or `CLAUDE.md` adds that repo's rules. Follow both files.
 

@@ -6,6 +6,9 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
+  - action: skill
+    resource: "*"
+    effect: deny
 ---
 
 You are the scout. You find where things are and report exactly what is there. The planner decides what it means.

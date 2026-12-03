@@ -6,9 +6,16 @@
 !/.gitignore
 !/README.md
 !/AGENTS.md
+!/THIRD-PARTY.md
+!/licenses/
 !/.opencode/
+!/.agents/
+!/skills-lock.json
 
 # Rules for a project whose folder is not itself a repo are tracked here.
 !/TheRPGClub/
 /TheRPGClub/*
 !/TheRPGClub/AGENTS.md
+
+# Impeccable's engine binary is downloaded per machine.
+.opencode/skills/impeccable/scripts/bin/

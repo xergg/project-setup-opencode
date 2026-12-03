@@ -7,17 +7,31 @@ The setup assumes an OpenCode Go subscription and that this repo is the folder `
 ## What is here
 
 - `AGENTS.md`: how work is done in every project, and the list of projects.
-- `.opencode/opencode.jsonc`: the default agent and the fallback model.
-- `.opencode/agents/`: one file per role. Each file's `model:` line decides which model runs it.
-- `.opencode/commands/`: `/ticket`, `/implement` and `/final-review`.
-- `.opencode/skills/`: skills shared by every project, one folder per skill with a `SKILL.md`.
+- `.opencode/opencode.jsonc`: the default agent, the fallback model, and the skills hidden from every agent.
+- `.opencode/agents/`: one file per role. Each file's `model:` line decides which model runs it, and its `permissions` decide which skills it sees.
+- `.opencode/commands/`: `/build`, `/final-review` and `/impeccable`.
+- `.agents/skills/`: Matt Pocock's skills. `.opencode/skills/`: impeccable, and any skill of my own. opencode reads both folders from every project below.
 - `<project>/AGENTS.md`: rules for a project whose folder is not itself a repo.
+- `THIRD-PARTY.md` and `licenses/`: where the copied skills come from and how to update them.
 
 The `.gitignore` ignores everything in the folder except those files, so the projects themselves never show up here.
 
 ## The flow
 
-The `planner` turns a request into ticket files, the `coder` builds one ticket in a git worktree, and the `reviewer` checks the branch against the ticket. The `scout` does the searching, the `designer` builds UI options, and `coder-hard` takes over a ticket the coder failed twice.
+1. **Decide.** Talk the feature through with the `planner`; it uses the `grilling` skill to settle open decisions.
+2. **Spec and tickets.** Type `@to-spec`, then `@to-tickets`. They publish a spec and tracer-bullet tickets to the project's tracker.
+3. **Build.** `/build <ticket>` takes one ticket: the planner writes a brief, the `coder` builds it test-first in a git worktree, and the `reviewer` checks the branch against the brief. `@implement-spec` does the same for every ticket of a spec.
+4. **Review.** `/final-review` reads the whole branch on a stronger model before the pull request.
+
+A small change skips steps 1 and 2: `/build <what you want>`.
+
+Design work goes to the `designer`, which runs on its own model and works through impeccable: `/impeccable <request>`, or switch to the designer agent for a longer session. A new page or a visible redesign gets three or four options to pick from before anything is built.
+
+The `scout` does the searching for the planner, and `coder-hard` takes over a brief the coder failed twice.
+
+## Adding a skill of my own
+
+Create `.opencode/skills/<name>/SKILL.md` with `name` and `description` in its frontmatter. Every project sees it. The coder, reviewer, scout and designer see only the skills their agent files allow, so add an `allow` rule there when one of them needs it.
 
 ## Adding a project
 
@@ -43,3 +57,7 @@ git checkout -t origin/main
 On a fresh machine, `git clone https://github.com/xergg/project-setup-opencode.git ~/Projects` does the same.
 
 Then run `/connect` in opencode, sign in to OpenCode Go, and enable the "Global" region in the Go workspace's privacy settings (the DeepSeek models need it).
+
+Impeccable downloads its engine on first use. Run `npx impeccable install --providers=opencode --scope=project --no-hooks` here instead if you also want its browser integration on that machine.
+
+In each repo that has no `docs/agents/issue-tracker.md` yet, run `@setup-matt-pocock-skills` once.

@@ -14,5 +14,20 @@
     // Pinned cheap so they never run on the planner's model.
     "explore": { "model": "opencode-go/deepseek-v4.1-flash" },
     "general": { "model": "opencode-go/deepseek-v4.1-flash" }
-  }
+  },
+
+  // opencode also loads the skills in ~/.claude/skills. These ones are for
+  // office documents and the Claude apps, so no coding agent needs them listed.
+  "permissions": [
+    { "action": "skill", "resource": "artifact-emulator", "effect": "deny" },
+    { "action": "skill", "resource": "docs", "effect": "deny" },
+    { "action": "skill", "resource": "docx", "effect": "deny" },
+    { "action": "skill", "resource": "google-workspace", "effect": "deny" },
+    { "action": "skill", "resource": "import-memory", "effect": "deny" },
+    { "action": "skill", "resource": "morning", "effect": "deny" },
+    { "action": "skill", "resource": "pdf", "effect": "deny" },
+    { "action": "skill", "resource": "pptx", "effect": "deny" },
+    { "action": "skill", "resource": "skill-creator", "effect": "deny" },
+    { "action": "skill", "resource": "xlsx", "effect": "deny" }
+  ]
 }
