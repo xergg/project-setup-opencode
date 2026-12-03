@@ -1,9 +1,14 @@
-# This repo tracks only the opencode setup for the workspace.
-# Everything else in this folder stays out: the project repos (api, www, bot),
-# worktrees, specs, and editor or assistant state.
+# The home repo tracks only the shared setup.
+# Everything else in this folder stays out: the projects themselves,
+# worktrees, and editor or assistant state.
 /*
 
 !/.gitignore
 !/README.md
 !/AGENTS.md
 !/.opencode/
+
+# Rules for a project whose folder is not itself a repo are tracked here.
+!/TheRPGClub/
+/TheRPGClub/*
+!/TheRPGClub/AGENTS.md
