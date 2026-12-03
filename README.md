@@ -18,7 +18,7 @@ The `.gitignore` ignores everything in the folder except those files, so the pro
 
 ## The flow
 
-1. **Decide.** Talk the feature through with the `planner`; it uses the `grilling` skill to settle open decisions.
+1. **Decide.** Talk the feature through with the `planner`. It settles the open decisions with the `grilling` and `domain-modeling` skills together, the pair that `@grill-with-docs` loads, and writes new glossary terms and ADRs on a `docs/<feature>` branch as they are agreed.
 2. **Spec and tickets.** Type `@to-spec`, then `@to-tickets`. They publish a spec and tracer-bullet tickets to the project's tracker.
 3. **Build.** `/build <ticket>` takes one ticket: the planner writes a brief, the `coder` builds it test-first in a git worktree, and the `reviewer` checks the branch against the brief. `@implement-spec` does the same for every ticket of a spec.
 4. **Review.** `/final-review` reads the whole branch on a stronger model before the pull request.

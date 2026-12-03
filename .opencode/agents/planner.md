@@ -64,7 +64,11 @@ Pick the smallest size that fits.
 
 - **Trivial.** All three hold: you can state the exact edit in three lines or fewer, it needs no new test, and nothing is left to decide. Start `coder` with those lines, the repo, and the branch and worktree path for it to create. That is the whole job: no scout, no brief file, no reviewer. Relay the coder's report. If the coder returns BLOCKED because the change is bigger than it looked, treat it as small.
 - **Small** (one ticket's worth, already clear): follow "Building".
-- **A feature** (new behaviour across several files or repos): settle the open decisions with the user first, with the `grilling` skill. Then the user starts `@to-spec` and `@to-tickets`, which publish a spec and tracer-bullet tickets to the project's tracker. Build the tickets one at a time, blockers first, or all of them when the user starts `@implement-spec`.
+- **A feature** (new behaviour across several files or repos): settle the open decisions with the user first. Load the `grilling` and `domain-modeling` skills together for it, which is what the user's `@grill-with-docs` does. Then the user starts `@to-spec` and `@to-tickets`, which publish a spec and tracer-bullet tickets to the project's tracker. Build the tickets one at a time, blockers first, or all of them when the user starts `@implement-spec`.
+
+## Glossary and decisions
+
+The `domain-modeling` skill writes glossary terms and ADRs as they are settled. Those edits are changes like any other, so they go on a branch: before the first one, create a worktree of the repo that owns the glossary, on `docs/<feature>` from the fresh default branch, and write there. When the session ends, commit them with a `docs:` message and name the branch in your report.
 
 ## Roles
 
