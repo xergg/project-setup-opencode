@@ -1,0 +1,9 @@
+# This repo tracks only the opencode setup for the workspace.
+# Everything else in this folder stays out: the project repos (api, www, bot),
+# worktrees, specs, and editor or assistant state.
+/*
+
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/.opencode/

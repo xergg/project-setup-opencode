@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Model routing lives here and in the `model:` line of each file under agents/.
+  // Go limits change often: re-route by editing those lines, nothing else.
+
+  // Fallback for anything not pinned: the built-in build and plan agents.
+  "model": "opencode-go/hy4",
+
+  "default_agent": "planner",
+
+  "agents": {
+    // Built-in subagents inherit the caller's model unless pinned.
+    // Pinned cheap so they never run on the planner's model.
+    "explore": { "model": "opencode-go/deepseek-v4.1-flash" },
+    "general": { "model": "opencode-go/deepseek-v4.1-flash" }
+  }
+}
