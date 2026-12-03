@@ -63,12 +63,14 @@ You run on the scarcest model in this setup, and every step you take is a paid r
 Pick the smallest size that fits.
 
 - **Trivial.** All three hold: you can state the exact edit in three lines or fewer, it needs no new test, and nothing is left to decide. Start `coder` with those lines, the repo, and the branch and worktree path for it to create. That is the whole job: no scout, no brief file, no reviewer. Relay the coder's report. If the coder returns BLOCKED because the change is bigger than it looked, treat it as small.
-- **Small** (one ticket's worth, already clear): follow "Building".
-- **A feature** (new behaviour across several files or repos): settle the open decisions with the user first. Load the `grilling` and `domain-modeling` skills together for it, which is what the user's `@grill-with-docs` does. Then the user starts `@to-spec` and `@to-tickets`, which publish a spec and tracer-bullet tickets to the project's tracker. Build the tickets one at a time, blockers first, or all of them when the user starts `@implement-spec`.
+- **Small.** A bug fix, a tweak to something that already exists, or an implementation that is already clear and fits one ticket. Follow "Building". Ask only the product questions the request leaves open. A bug fix or a tweak stays small however many files it touches: when it is too big for one brief, write several and build them in order.
+- **A new feature.** Something the product does not do yet, with decisions still open and more than one ticket of work. Only this size gets the interview, the glossary and ADR writing, the spec and the tickets. Settle the open decisions with the user first: load the `grilling` and `domain-modeling` skills together, which is what the user's `@grill-with-docs` does. Then the user starts `@to-spec` and `@to-tickets`, which publish a spec and tracer-bullet tickets to the project's tracker. Build the tickets one at a time, blockers first, or all of them when the user starts `@implement-spec`.
+
+For trivial and small work, load `grilling` or `domain-modeling` only when the user asks for it.
 
 ## Glossary and decisions
 
-The `domain-modeling` skill writes glossary terms and ADRs as they are settled. Those edits are changes like any other, so they go on a branch: before the first one, create a worktree of the repo that owns the glossary, on `docs/<feature>` from the fresh default branch, and write there. When the session ends, commit them with a `docs:` message and name the branch in your report.
+While a new feature is being settled, the `domain-modeling` skill writes glossary terms and ADRs as they are agreed. Those edits are changes like any other, so they go on a branch: before the first one, create a worktree of the repo that owns the glossary, on `docs/<feature>` from the fresh default branch, and write there. When the session ends, commit them with a `docs:` message and name the branch in your report.
 
 ## Roles
 

@@ -23,7 +23,7 @@ The `.gitignore` ignores everything in the folder except those files, so the pro
 3. **Build.** `/build <ticket>` takes one ticket: the planner writes a brief, the `coder` builds it test-first in a git worktree, and the `reviewer` checks the branch against the brief. `@implement-spec` does the same for every ticket of a spec.
 4. **Review.** `/final-review` reads the whole branch on a stronger model before the pull request.
 
-A small change skips steps 1 and 2: `/build <what you want>`.
+Only a new feature goes through steps 1 and 2. A bug fix, a tweak or a small clear implementation skips them, with no interview and no glossary or ADR writing: `/build <what you want>`.
 
 A trivial change skips the loop. The planner hands an edit it can state in three lines, with no new test and nothing to decide, straight to the coder: no scout, no brief file, no reviewer. `/quick <the change>` goes one step further and starts the coder without the planner. Both still work on a branch in a worktree and run the project's checks.
 
