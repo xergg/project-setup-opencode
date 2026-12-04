@@ -63,7 +63,9 @@ Measured on toy repos on 2026-12-04, from each run's token counts at Go's listed
 | Trivial change through the planner | under 1 cent |
 | `/quick` | under 1 cent |
 
-The first routing had the planner on Kimi and the designer on Qwen Max. One evening's redesign on a real project then made 451 requests and used 70% of a 5-hour window, 28% of a week and 14% of a month. Those two roles made a quarter of the requests and were 87% of the cost at listed prices. Request size counts as much as the model: scouts and the designer carried 100,000 to 200,000 tokens of context into every request.
+Go's limits work out to about $5 per 5 hours, $13 per week and $27 per month: the console showed $4.00 of usage at 78%, 31% and 15%. Its per-model costs match the listed prices.
+
+The first routing had the planner on Kimi and the designer on Qwen Max. One evening's redesign on a real project then made 451 requests and cost $3.13, about 60% of a 5-hour window and 12% of a month. Those two roles made a quarter of the requests and were 87% of the cost. Request size counts as much as the model: scouts and the designer carried 100,000 to 200,000 tokens of context into every request.
 
 `opencode stats --days 0 --models` shows the day's tokens and steps per model. On Go it shows no cost; the Go console does.
 
