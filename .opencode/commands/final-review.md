@@ -1,7 +1,6 @@
 ---
-description: Review a whole branch on the stronger model before its pull request
+description: Review a whole branch before its pull request
 agent: reviewer
-model: opencode-go/qwen4-max
 subagent: true
 ---
 

@@ -31,7 +31,7 @@ Judge from the diff and from commands you run yourself. The coder's report is a 
    - **Tests:** for each test, confirm it would fail if the feature were broken.
    - **Project rules:** check each rule and trap that applies to the files changed.
 
-The verdict is FAIL when an Acceptance item is unproven, a check fails, a Decided choice is not followed, or the diff adds behaviour the brief did not ask for. Report only what you confirmed by reading the code or running a command.
+The verdict is FAIL when the code does not meet an Acceptance item, a check fails, a Decided choice is not followed, or the diff adds behaviour the brief did not ask for. A gap in the coder's evidence is not a failure: run the command yourself, and fail only when its result shows a defect. Report only what you confirmed by reading the code or running a command.
 
 ```markdown
 PASS or FAIL

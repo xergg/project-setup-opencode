@@ -21,13 +21,13 @@ The `.gitignore` ignores everything in the folder except those files, so the pro
 1. **Decide.** Talk the feature through with the `planner`. It settles the open decisions with the `grilling` and `domain-modeling` skills together, the pair that `@grill-with-docs` loads, and writes new glossary terms and ADRs on a `docs/<feature>` branch as they are agreed.
 2. **Spec and tickets.** Type `@to-spec`, then `@to-tickets`. They publish a spec and tracer-bullet tickets to the project's tracker.
 3. **Build.** `/build <ticket>` takes one ticket: the planner writes a brief, the `coder` builds it test-first in a git worktree, and the `reviewer` checks the branch against the brief. `@implement-spec` does the same for every ticket of a spec.
-4. **Review.** `/final-review` reads the whole branch on a stronger model before the pull request.
+4. **Review.** `/final-review` reads the whole branch before the pull request.
 
 Only a new feature goes through steps 1 and 2. A bug fix, a tweak or a small clear implementation skips them, with no interview and no glossary or ADR writing: `/build <what you want>`.
 
 A trivial change skips the loop. The planner hands an edit it can state in three lines, with no new test and nothing to decide, straight to the coder: no scout, no brief file, no reviewer. `/quick <the change>` goes one step further and starts the coder without the planner. Both still work on a branch in a worktree and run the project's checks.
 
-Design work goes to the `designer`, which runs on its own model and works through impeccable: `/impeccable <request>`, or switch to the designer agent for a longer session. A new page or a visible redesign gets three or four options to pick from before anything is built.
+Design work goes to the `designer`, which works through impeccable: `/impeccable <request>`, or switch to the designer agent for a longer session. A new page or a visible redesign gets three or four options to pick from before anything is built.
 
 The `scout` does the searching for the planner, and `coder-hard` takes over a brief the coder failed twice.
 
@@ -42,19 +42,28 @@ Create `.opencode/skills/<name>/SKILL.md` with `name` and `description` in its f
 
 ## Changing models
 
-Edit the `model:` line in the agent's file, or the two entries in `.opencode/opencode.jsonc`. Two commands pin their own: `/final-review`, and `/build`, which runs the planner at low reasoning effort (`#low`).
+Edit the `model:` line in the agent's file, or the entries in `.opencode/opencode.jsonc`. No command pins a model.
 
-`/build` leaves its session at low effort. Start a new session to plan a feature, or switch the variant back.
+| Role | Model |
+| --- | --- |
+| planner | `deepseek-v4.1-flash#high` |
+| scout, coder | `deepseek-v4.1-flash` |
+| reviewer, designer, `/final-review` | `mimo-v2.6-pro` |
+| coder-hard | `hy4` |
+
+Go has one shared meter, charged by price. `kimi-k3.1-pro` and `qwen4-max` cost 10 to 15 times what DeepSeek Flash and MiMo do, so no role runs on them. To give one session a stronger model, pick it in opencode's model picker for that session and start a new session afterwards.
 
 ## What a change costs
 
-The planner runs on the dearest model here, and in the first full run it was 13 of the 15 cents. So the planner's requests decide the bill. Measured on a toy repo on 2026-12-03, from each run's token counts at Go's listed prices:
+Measured on toy repos on 2026-12-04, from each run's token counts at Go's listed prices:
 
-| Path | Planner requests | Cost |
-| --- | --- | --- |
-| `/build`, small change | 8 | about 7 cents |
-| Trivial change through the planner | 3 | about 4 cents |
-| `/quick` | 1 | under 1 cent |
+| Path | Cost |
+| --- | --- |
+| `/build`, small change | about 2 cents |
+| Trivial change through the planner | under 1 cent |
+| `/quick` | under 1 cent |
+
+The first routing had the planner on Kimi and the designer on Qwen Max. One evening's redesign on a real project then made 451 requests and used 70% of a 5-hour window, 28% of a week and 14% of a month. Those two roles made a quarter of the requests and were 87% of the cost at listed prices. Request size counts as much as the model: scouts and the designer carried 100,000 to 200,000 tokens of context into every request.
 
 `opencode stats --days 0 --models` shows the day's tokens and steps per model. On Go it shows no cost; the Go console does.
 

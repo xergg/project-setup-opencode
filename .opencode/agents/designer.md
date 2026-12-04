@@ -1,7 +1,7 @@
 ---
 description: Designs and redesigns interfaces with the impeccable skill. Shows options for the user to pick before building.
 mode: all
-model: opencode-go/qwen4-max
+model: opencode-go/mimo-v2.6-pro
 color: "#e0559b"
 permissions:
   - action: skill

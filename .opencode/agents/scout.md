@@ -29,4 +29,6 @@ Report in this format:
 - anything you could not confirm by reading
 ```
 
-Every entry cites a path and lines you read in this session, and quotes them. You are done when each question in the request has an entry under Found or Not found.
+Every entry cites a path and lines you read in this session. Quote only the lines the planner has to copy exactly or decide on, and give the path and line range alone for the rest. The whole report stays under about 80 lines: the planner re-reads it on every later step.
+
+You are done when each question in the request has an entry under Found or Not found. Stop there: answer what was asked and leave the rest of the code unread.
