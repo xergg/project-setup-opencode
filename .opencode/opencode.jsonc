@@ -3,7 +3,7 @@
 
   // Model routing lives here and in the `model:` line of each file under agents/.
   // Go limits change often: re-route by editing those lines, nothing else.
-  // Go has one shared meter, charged by price. Kimi and Qwen Max cost 10 to 15
+  // Go has one shared meter, charged by price. Kimi and Qwen Max cost 5 to 15
   // times what DeepSeek Flash and MiMo do, so no role runs on them by default.
 
   // Fallback for anything not pinned: the built-in build and plan agents.

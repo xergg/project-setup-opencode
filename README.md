@@ -51,7 +51,7 @@ Edit the `model:` line in the agent's file, or the entries in `.opencode/opencod
 | reviewer, designer, `/final-review` | `mimo-v2.6-pro` |
 | coder-hard | `hy4` |
 
-Go has one shared meter, charged by price. `kimi-k3.1-pro` and `qwen4-max` cost 10 to 15 times what DeepSeek Flash and MiMo do, so no role runs on them. To give one session a stronger model, pick it in opencode's model picker for that session and start a new session afterwards.
+Go has one shared meter, charged by price. `kimi-k3.1-pro` and `qwen4-max` cost 5 to 15 times what DeepSeek Flash and MiMo do, so no role runs on them. To give one session a stronger model, pick it in opencode's model picker for that session and start a new session afterwards.
 
 ## What a change costs
 
