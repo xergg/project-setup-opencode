@@ -1,7 +1,7 @@
 ---
 description: Designs and redesigns interfaces with the impeccable skill. Shows options for the user to pick before building.
 mode: all
-model: opencode-go/mimo-v2.6-pro
+model: opencode-go/deepseek-v4.1-flash#high
 color: "#e0559b"
 permissions:
   - action: skill
