@@ -32,9 +32,6 @@ permissions:
     resource: coder
     effect: allow
   - action: subagent
-    resource: coder-hard
-    effect: allow
-  - action: subagent
     resource: reviewer
     effect: allow
   - action: subagent
@@ -83,7 +80,7 @@ When a skill names a kind of sub-agent, use these:
 - implementer: `coder`, given a brief, followed by `reviewer`
 - merger: `coder`, with a brief that names the branches to merge and nothing else
 - review of one ticket's branch: `reviewer`. Review of a whole branch before its pull request: tell the user to run `/final-review`.
-- a new page, a visible redesign, or any request for drafts, options or `/impeccable`: `designer` first, with the user's request in their own words. The designer loads the design skill, so you never do. The brief follows the user's pick.
+- a new page, a visible redesign, or any request for drafts, options or `/impeccable`: `designer` first, with the user's request in their own words. Send it one surface at a time; if the request spans several, ask which one comes first. The designer loads the design skill, so you never do. The brief follows the user's pick.
 
 ## Brief
 
@@ -129,5 +126,5 @@ A brief is complete when a coder who reads only the brief and the files it lists
    - BLOCKED: answer from the spec, the ticket or the project's recorded decisions when one of them settles it. Otherwise ask the user. Write the answer into the brief, then continue the same coder session.
    - DONE: start `reviewer` with the brief path, the worktree path and the base.
 5. The reviewer returns PASS or FAIL.
-   - FAIL: send the findings to the same coder session. After two failed rounds, start `coder-hard` once with the brief and the open findings. If that also fails, stop and tell the user what was tried and which findings remain.
+   - FAIL: send the findings to the same coder session. If a second round still fails, stop and tell the user what was tried and which findings remain.
    - PASS: tell the user the branch, what changed, the check results from the reviewer's report and the reviewer's notes. Wait for the user before pushing or opening a pull request.

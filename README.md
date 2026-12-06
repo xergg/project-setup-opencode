@@ -27,9 +27,9 @@ Only a new feature goes through steps 1 and 2. A bug fix, a tweak or a small cle
 
 A trivial change skips the loop. The planner hands an edit it can state in three lines, with no new test and nothing to decide, straight to the coder: no scout, no brief file, no reviewer. `/quick <the change>` goes one step further and starts the coder without the planner. Both still work on a branch in a worktree and run the project's checks.
 
-Design work goes to the `designer`, which works through impeccable: `/impeccable <request>`, or switch to the designer agent for a longer session. A new page or a visible redesign gets three or four options to pick from before anything is built.
+Design work goes to the `designer`, which works through impeccable: `/impeccable <request>`, or switch to the designer agent for a longer session. One session covers one surface, and that surface still gets three or four standalone comps to pick from before any route or shared component changes. A request that spans several surfaces is split, one session per surface.
 
-The `scout` does the searching for the planner, and `coder-hard` takes over a brief the coder failed twice.
+The `scout` does the searching for the planner. If the coder fails the same brief twice, the planner stops and reports the open findings instead of escalating to another model.
 
 ## Adding a skill of my own
 
@@ -48,10 +48,9 @@ Edit the `model:` line in the agent's file, or the entries in `.opencode/opencod
 | --- | --- |
 | planner | `deepseek-v4.1-flash#high` |
 | scout, coder | `deepseek-v4.1-flash` |
-| reviewer, designer, `/final-review` | `mimo-v2.6-pro` |
-| coder-hard | `hy4` |
+| reviewer, designer, `/final-review` | `deepseek-v4.1-flash#high` |
 
-Go has one shared meter, charged by price. `kimi-k3.1-pro` and `qwen4-max` cost 5 to 15 times what DeepSeek Flash and MiMo do, so no role runs on them. To give one session a stronger model, pick it in opencode's model picker for that session and start a new session afterwards.
+Go has one shared meter, charged by price. `kimi-k3.1-pro` and `qwen4-max` cost 5 to 15 times what DeepSeek Flash does, so no role runs on them. To give one session a stronger model, pick it in opencode's model picker for that session and start a new session afterwards.
 
 ## What a change costs
 
@@ -63,9 +62,9 @@ Measured on toy repos on 2026-12-04, from each run's token counts at Go's listed
 | Trivial change through the planner | under 1 cent |
 | `/quick` | under 1 cent |
 
-Go's limits work out to about $5 per 5 hours, $13 per week and $27 per month: the console showed $4.00 of usage at 78%, 31% and 15%. Its per-model costs match the listed prices.
+With every role on DeepSeek V4.1 Flash, Go's limits are $20 per 5 hours, $50 per week and $100 per month; its per-model costs match the listed prices. An earlier reading of $4.00 at 78%, 31% and 15% worked out to about $5, $13 and $27 because the roles then used Kimi and Qwen, whose lower per-model limits fill the shared meter faster. DeepSeek counts at 2× on weekdays from 01:00–04:00 and 06:00–10:00 UTC, so a long morning session (06:00–10:00 in Lisbon in winter) uses the allowance twice as fast. Go Plus doubles the DeepSeek limit to $200 for four times the price, so it is not worth it while every role stays on Flash; use Extra Usage for an occasional overflow.
 
-The first routing had the planner on Kimi and the designer on Qwen Max. One evening's redesign on a real project then made 451 requests and cost $3.13, about 60% of a 5-hour window and 12% of a month. Those two roles made a quarter of the requests and were 87% of the cost. Request size counts as much as the model: scouts and the designer carried 100,000 to 200,000 tokens of context into every request.
+The first routing had the planner on Kimi and the designer on Qwen Max. One evening's redesign on a real project then made 451 requests and cost $3.13, about 60% of a 5-hour window and 12% of a month under that mix. Those two roles made a quarter of the requests and were 87% of the cost. On the all-DeepSeek routing the same evening is about 16% of a 5-hour window and 3% of a month. Request size still counts as much as the model: scouts and the designer carried 100,000 to 200,000 tokens of context into every request.
 
 `opencode stats --days 0 --models` shows the day's tokens and steps per model. On Go it shows no cost; the Go console does.
 
