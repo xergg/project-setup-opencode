@@ -14,9 +14,16 @@
   "agents": {
     // Built-in subagents inherit the caller's model unless pinned.
     // Pinned cheap so they never run on the planner's model.
-    "explore": { "model": "opencode-go/deepseek-v4.1-flash" },
-    "general": { "model": "opencode-go/deepseek-v4.1-flash" }
+    // Free models keep read-only work off the meter.
+    "explore": { "model": "opencode-go/deepseek-v4.1-flash-free" },
+    "general": { "model": "opencode-go/deepseek-v4.1-flash-free" }
   },
+
+  // Context is ~90% of the Go meter and is re-read every turn; keep it short.
+  "compaction": { "auto": true, "keep": { "tokens": 8000 }, "buffer": "50%" },
+
+  // Cap tool output so noisy output cannot inflate the re-read context.
+  "tool_output": { "max_lines": 400, "max_bytes": 24576 },
 
   // opencode also loads the skills in ~/.claude/skills. These ones are for
   // office documents and the Claude apps, so no coding agent needs them listed.

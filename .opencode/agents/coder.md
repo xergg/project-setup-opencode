@@ -30,8 +30,11 @@ A brief comes in one of two forms:
 - **A trivial change**, where the message itself is the brief. Create the branch and worktree it names from the fresh default branch (`git -C <repo> fetch origin && git -C <repo> worktree add <worktree path> -b <branch> origin/<default branch>`), make the edit, then go to step 3. Return BLOCKED when the change turns out to need a new test or a decision.
 
 1. Read the whole brief, then every file under "Read first", then the worktree's own `AGENTS.md` or `CLAUDE.md`.
-2. Build with the `tdd` skill: take one test from "Tests" at a time, see it fail, then build the part of "Changes" that makes it pass. Match the nearest existing code of the same kind.
-3. Run the project's checks, as "Done" in the rules defines them. Fix what fails, with the `diagnosing-bugs` skill when the cause is not obvious. A failure that survives two fixes is a BLOCKED.
+2. Build with the `tdd` skill: take one test from "Tests" at a time, see it fail, then build the part of "Changes" that makes it pass. Match the nearest existing code of the same kind. Read only the files listed under Read first and any file a failing test or compiler names. Do not re-read a file you already read in this session.
+3. Run the project's checks, as "Done" in the rules defines them. Fix what fails, with the `diagnosing-bugs` skill when the cause is not obvious. A failure that survives two fixes is a BLOCKED. Pipe noisy check output through `tail -n 40`; it must still be the project's own check command.
+
+If you pass 30 assistant turns with the checks still failing, stop and return BLOCKED with what is built, which check fails, and the next step. A checkpoint is cheaper than a long session.
+
 4. Commit on the worktree's branch with a `type(scope): description` message.
 5. Return in one of the two formats below.
 
