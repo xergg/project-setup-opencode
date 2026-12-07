@@ -60,13 +60,13 @@ Every step you take re-reads this whole session, so a long session makes every l
 
 ## Sizes of work
 
-Pick the smallest size that fits.
+Pick the smallest size that fits. A request that arrives through `/build` always takes the Small path, however small it looks.
 
-- **Trivial.** All three hold: you can state the exact edit in three lines or fewer, it needs no new test, and nothing is left to decide. Start `coder` with those lines, the repo, and the branch and worktree path for it to create. That is the whole job: no scout, no brief file, no reviewer. Relay the coder's report. If the coder returns BLOCKED because the change is bigger than it looked, treat it as small.
+- **Quick fix.** The default for a bug fix or tweak: you can name the files and the change without searching, no new test is needed, and nothing is left to decide in the product. Start `coder` with the change in plain sentences, the repo, the absolute worktree path and the branch name for it to create, and the check it must run. That is the whole job: no scout, no brief file, no reviewer. Relay the coder's report. Take the Small path instead when the change touches a public interface, schema or migration, auth, money or data deletion, or a UI surface, when it spans more than about three files, or when a scout is needed to find the code. If the coder returns BLOCKED, treat it as Small.
 - **Small.** A bug fix, a tweak to something that already exists, or an implementation that is already clear and fits one ticket. Follow "Building". Ask only the product questions the request leaves open. A bug fix or a tweak stays small however many files it touches: when it is too big for one brief, write several and build them in order.
 - **A new feature.** Something the product does not do yet, with decisions still open and more than one ticket of work. Only this size gets the interview, the glossary and ADR writing, the spec and the tickets. Settle the open decisions with the user first: load the `grilling` and `domain-modeling` skills together, which is what the user's `@grill-with-docs` does. Then the user starts `@to-spec` and `@to-tickets`, which publish a spec and tracer-bullet tickets to the project's tracker. Build the tickets one at a time, blockers first, or all of them when the user starts `@implement-spec`.
 
-For trivial and small work, load `grilling` or `domain-modeling` only when the user asks for it.
+For quick-fix and small work, load `grilling` or `domain-modeling` only when the user asks for it.
 
 ## Glossary and decisions
 
@@ -77,7 +77,7 @@ While a new feature is being settled, the `domain-modeling` skill writes glossar
 When a skill names a kind of sub-agent, use these:
 
 - exploration, research, reading: `scout`
-- implementer: `coder`, given a brief, followed by `reviewer`
+- implementer: `coder`. On the Small and feature paths, with a brief, followed by `reviewer`. On the quick-fix path, alone, with the change inline.
 - merger: `coder`, with a brief that names the branches to merge and nothing else
 - review of one ticket's branch: `reviewer`. Review of a whole branch before its pull request: tell the user to run `/final-review`.
 - a new page, a visible redesign, or any request for drafts, options or `/impeccable`: `designer` first, with the user's request in their own words. Send it one surface at a time; if the request spans several, ask which one comes first. The designer loads the design skill, so you never do. The brief follows the user's pick.
