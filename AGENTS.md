@@ -13,7 +13,7 @@ In a session started here, read a project's rules before touching it.
 ## How work is done
 
 - **Entry point.** A plain request runs on `builder`: one session, no brief, no sub-agents, and it edits in place. `/build` hands the request to the planner and the pipeline below; `/quick` makes a throwaway change through a coder with no planner. The planner's sizes of work and briefs apply to `/build` and to anything the user starts with a planning command.
-- **Branch and worktree.** Change code on a branch, in a git worktree. A project's main checkout stays on its default branch. Worktrees go where the project's rules say, or in `~/Projects/.worktrees/<project>-<slug>/`.
+- **Branch and worktree.** `/build` changes code on a branch in a git worktree; a project's main checkout stays on its default branch, and worktrees go where the project's rules say, or in `~/Projects/.worktrees/<project>-<slug>/`. A plain request works directly in the project's own checkout: a quick change may be made and committed on `main`, and anything larger gets a branch there, not a worktree.
 - **Tickets.** Specs and tickets live in the project's tracker. A repo's `docs/agents/issue-tracker.md` says which tracker; a repo without one gets it from `@setup-matt-pocock-skills`, run once.
 - **Briefs.** Before a ticket is built, the planner writes the coder a brief: `.scratch/<feature>/briefs/NN-<slug>.md` in the project's top folder, unless its rules name another place.
 - **Done.** A change is done when the project's checks pass, run by you in this session. The project's rules list them. Where they do not, take them from its CI workflow or package scripts and say which you ran. Report each command with the last lines of its output, and a check you did not run as "not run".
