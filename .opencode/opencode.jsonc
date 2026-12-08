@@ -9,7 +9,7 @@
   // Fallback for anything not pinned: the built-in build and plan agents.
   "model": "opencode-go/deepseek-v4.1-flash",
 
-  "default_agent": "planner",
+  "default_agent": "builder",
 
   "agents": {
     // Built-in subagents inherit the caller's model unless pinned.

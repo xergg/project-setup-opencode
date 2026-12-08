@@ -1,0 +1,115 @@
+<!-- Design options preview board — the home default.
+     A real, approved board kept as the layout reference: 1180px column, the
+     surface title, the fixed rules, one article per option with three preview
+     shots from the same states, the full frame list, and one recommendation.
+     Copy it beside a round's option folders, replace the content, keep the CSS.
+     A comp opens whole with no query, or one frame with ?shot=<name>.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cellar — attach a file to an empty Work — options</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url("../fonts/barlow-400.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url("../fonts/barlow-500.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url("../fonts/barlow-condensed-600.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url("../fonts/jetbrains-mono-400.woff2") format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#0c0d0b;color:#ece4d3;font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 32px 110px}
+.head{padding-bottom:26px;border-bottom:1px solid #34362f}
+.tag{font:400 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9c9586}
+h1{margin:12px 0 0;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:62px;line-height:.9;letter-spacing:.01em;text-transform:uppercase}
+.lede{max-width:820px;margin:16px 0 0;font-size:15px;line-height:1.6;color:#c6beae}
+.locked{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font:400 12px/1.5 "JetBrains Mono",monospace;color:#9c9586}
+.locked b{font-weight:400;color:#cfc7b6}
+.opt{display:grid;grid-template-columns:1fr;gap:14px;padding:34px 0;border-bottom:1px solid #2d2f29}
+.opt-head{display:flex;align-items:baseline;gap:14px}
+.opt-head .num{font:400 11px/1 "JetBrains Mono",monospace;color:#d99a4e}
+.opt-head h2{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:34px;font-weight:600;line-height:1;letter-spacing:.02em;text-transform:uppercase}
+.opt-head .go{margin-left:auto;padding-bottom:3px;border-bottom:1px solid rgba(217,154,78,.45);font:500 11px/1 "Barlow",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d99a4e}
+.opt p{max-width:920px;margin:0;font-size:13px;line-height:1.6;color:#c6beae}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shots a{display:block;border:1px solid #2d2f29;background:#171815}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:1280/800;object-fit:cover}
+.shots span{display:block;padding:8px 10px;border-top:1px solid #2d2f29;font:400 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#9c9586}
+.frameset{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 12px/1.6 "JetBrains Mono",monospace;color:#8f8879}
+.frameset a{border-bottom:1px solid #34362f}
+.rec{margin-top:38px;padding:24px 26px;border:1px solid #4b4d44;background:#171815}
+.rec h2{margin:0 0 10px;font-family:"Barlow Condensed",sans-serif;font-size:28px;font-weight:600;line-height:1;letter-spacing:.03em;text-transform:uppercase}
+.rec p{max-width:900px;margin:0;font-size:13px;line-height:1.65;color:#c6beae}
+.foot{margin-top:30px;font:400 12px/1.7 "JetBrains Mono",monospace;color:#8f8879}
+@media (max-width:760px){.wrap{padding:28px 16px 70px}h1{font-size:44px}.shots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="tag">Cellar · Work detail + targeted Ingest · options round · Operate</div>
+    <h1>Attaching a file to an empty Work</h1>
+    <p class="lede">Four standalone comps for the same surface: an empty Work at <b>/works/42</b> and the Ingest page it hands off to. Each carries the Margin world's tokens and type, the shipped chrome, and every required state at 1280 × 800 and 390 × 844. No app route or shared component was touched. The shipped build (app main <b>c02075b</b>) is the reference comp, not one of the options.</p>
+    <div class="locked">
+      <span><b>Fixed</b> Add file only while empty</span>
+      <span><b>Fixed</b> target awaited before enqueue</span>
+      <span><b>Fixed</b> failed read enqueues nothing</span>
+      <span><b>Fixed</b> drop on empty Work is targeted</span>
+      <span><b>Fixed</b> StashDB cover never replaced</span>
+      <span><b>Fixed</b> phone keeps the desktop-only note</span>
+    </div>
+  </header>
+<article class="opt">
+  <div class="opt-head"><span class="num">01</span><h2>The Plate</h2>
+    <a class="go" href="plate/comp.html">Open the comp</a></div>
+  <p>The empty frame becomes the drop target and the file's future home. Where the player will sit, the page says what is missing, takes the file, and carries the target's identity onto Ingest as a band above the queue.</p>
+  <div class="shots">
+    <a href="plate/comp.html?shot=desktop-work-empty"><img src="screenshots/plate/desktop-work-empty.png" alt="The Plate: the empty Work at rest"><span>The empty Work</span></a>
+    <a href="plate/comp.html?shot=desktop-ingest-target"><img src="screenshots/plate/desktop-ingest-target.png" alt="The Plate: Ingest with the Work as target"><span>Ingest, targeted</span></a>
+    <a href="plate/comp.html?shot=desktop-ingest-blocked"><img src="screenshots/plate/desktop-ingest-blocked.png" alt="The Plate: Ingest blocked"><span>Ingest, blocked</span></a>
+  </div>
+  <div class="frameset"><a href="plate/comp.html?shot=desktop-work-empty">Empty Work · work-empty</a><a href="plate/comp.html?shot=desktop-work-dragover">Empty Work · work-dragover</a><a href="plate/comp.html?shot=desktop-ingest-target">Ingest · ingest-target</a><a href="plate/comp.html?shot=desktop-ingest-loading">Ingest · ingest-loading</a><a href="plate/comp.html?shot=desktop-ingest-blocked">Ingest · ingest-blocked</a><a href="plate/comp.html?shot=desktop-work-attached">Work · work-attached</a></div>
+</article>
+<article class="opt">
+  <div class="opt-head"><span class="num">02</span><h2>The File Record</h2>
+    <a class="go" href="file-record/comp.html">Open the comp</a></div>
+  <p>A Work is a record; a file is a field on it. The need is a File block in the programme rail, empty until the file arrives, and Ingest opens as a target column beside the queue.</p>
+  <div class="shots">
+    <a href="file-record/comp.html?shot=desktop-work-empty"><img src="screenshots/file-record/desktop-work-empty.png" alt="The File Record: the empty Work at rest"><span>The empty Work</span></a>
+    <a href="file-record/comp.html?shot=desktop-ingest-target"><img src="screenshots/file-record/desktop-ingest-target.png" alt="The File Record: Ingest with the Work as target"><span>Ingest, targeted</span></a>
+    <a href="file-record/comp.html?shot=desktop-ingest-blocked"><img src="screenshots/file-record/desktop-ingest-blocked.png" alt="The File Record: Ingest blocked"><span>Ingest, blocked</span></a>
+  </div>
+  <div class="frameset"><a href="file-record/comp.html?shot=desktop-work-empty">Empty Work · work-empty</a><a href="file-record/comp.html?shot=desktop-work-dragover">Empty Work · work-dragover</a><a href="file-record/comp.html?shot=desktop-ingest-target">Ingest · ingest-target</a><a href="file-record/comp.html?shot=desktop-ingest-loading">Ingest · ingest-loading</a><a href="file-record/comp.html?shot=desktop-ingest-blocked">Ingest · ingest-blocked</a><a href="file-record/comp.html?shot=desktop-work-attached">Work · work-attached</a></div>
+</article>
+<article class="opt">
+  <div class="opt-head"><span class="num">03</span><h2>The Handoff</h2>
+    <a class="go" href="handoff/comp.html">Open the comp</a></div>
+  <p>Attaching is a transfer between two screens: one bar carries C-42 across, with step one on the Work and step two on Ingest. The queue never loses the Work it is serving.</p>
+  <div class="shots">
+    <a href="handoff/comp.html?shot=desktop-work-empty"><img src="screenshots/handoff/desktop-work-empty.png" alt="The Handoff: the empty Work at rest"><span>The empty Work</span></a>
+    <a href="handoff/comp.html?shot=desktop-ingest-target"><img src="screenshots/handoff/desktop-ingest-target.png" alt="The Handoff: Ingest with the Work as target"><span>Ingest, targeted</span></a>
+    <a href="handoff/comp.html?shot=desktop-ingest-blocked"><img src="screenshots/handoff/desktop-ingest-blocked.png" alt="The Handoff: Ingest blocked"><span>Ingest, blocked</span></a>
+  </div>
+  <div class="frameset"><a href="handoff/comp.html?shot=desktop-work-empty">Empty Work · work-empty</a><a href="handoff/comp.html?shot=desktop-work-dragover">Empty Work · work-dragover</a><a href="handoff/comp.html?shot=desktop-ingest-target">Ingest · ingest-target</a><a href="handoff/comp.html?shot=desktop-ingest-loading">Ingest · ingest-loading</a><a href="handoff/comp.html?shot=desktop-ingest-blocked">Ingest · ingest-blocked</a><a href="handoff/comp.html?shot=desktop-work-attached">Work · work-attached</a></div>
+</article>
+<article class="opt">
+  <div class="opt-head"><span class="num">04</span><h2>The Destination</h2>
+    <a class="go" href="destination/comp.html">Open the comp</a></div>
+  <p>On Ingest, the destination becomes the page's title. The Work is the h1, Ingest is the crumb, and the queue is visibly being filled into C-42 rather than writing a new Work.</p>
+  <div class="shots">
+    <a href="destination/comp.html?shot=desktop-work-empty"><img src="screenshots/destination/desktop-work-empty.png" alt="The Destination: the empty Work at rest"><span>The empty Work</span></a>
+    <a href="destination/comp.html?shot=desktop-ingest-target"><img src="screenshots/destination/desktop-ingest-target.png" alt="The Destination: Ingest with the Work as target"><span>Ingest, targeted</span></a>
+    <a href="destination/comp.html?shot=desktop-ingest-blocked"><img src="screenshots/destination/desktop-ingest-blocked.png" alt="The Destination: Ingest blocked"><span>Ingest, blocked</span></a>
+  </div>
+  <div class="frameset"><a href="destination/comp.html?shot=desktop-work-empty">Empty Work · work-empty</a><a href="destination/comp.html?shot=desktop-work-dragover">Empty Work · work-dragover</a><a href="destination/comp.html?shot=desktop-ingest-target">Ingest · ingest-target</a><a href="destination/comp.html?shot=desktop-ingest-loading">Ingest · ingest-loading</a><a href="destination/comp.html?shot=desktop-ingest-blocked">Ingest · ingest-blocked</a><a href="destination/comp.html?shot=desktop-work-attached">Work · work-attached</a></div>
+</article>
+  <section class="rec">
+    <h2>What I would ship</h2>
+    <p><b>The Destination.</b> It answers the two questions in the place the user is already looking: the Work page names what is missing in its own frame, and Ingest names the Work as the page title instead of a caption in 11px type. It removes no shipped action and changes no enqueue behaviour — Add file stays in the WorkBar, the header change is copy and hierarchy, and the loading and blocked states keep the destination as the title. The Plate is the stronger physical metaphor and the better drop target; if the toolbar action can move, carry its plate into the build. The File Record is the best long-term record and the most expensive layout change; the Handoff is the clearest process and the most chrome.</p>
+  </section>
+  <p class="foot">Screenshots: <code>screenshots/&lt;option&gt;/</code> · regenerate with <code>./shots.sh &lt;option&gt;</code> · open a comp with no query for the whole board, or <code>?shot=&lt;name&gt;</code> for one frame.</p>
+</div>
+</body>
+</html>
