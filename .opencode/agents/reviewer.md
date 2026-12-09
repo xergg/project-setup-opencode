@@ -1,7 +1,7 @@
 ---
 description: Checks a branch against its brief. Returns PASS or FAIL with findings it confirmed itself.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash#high
+model: opencode-go/muse-ember-1.1-free#high
 permissions:
   - action: edit
     resource: "*"
