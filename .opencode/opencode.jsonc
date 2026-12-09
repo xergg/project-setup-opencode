@@ -7,15 +7,15 @@
   // times what DeepSeek Flash and MiMo do, so no role runs on them by default.
 
   // Fallback for anything not pinned: the built-in build and plan agents.
-  "model": "opencode-go/muse-ember-1.1-free",
+  "model": "opencode-go/subq-savant-1.4-free",
 
   "default_agent": "builder",
 
   "agents": {
     // Built-in subagents inherit the caller's model unless pinned.
     // Pinned cheap so they never run on the planner's model.
-    "explore": { "model": "opencode-go/muse-ember-1.1-free" },
-    "general": { "model": "opencode-go/muse-ember-1.1-free" }
+    "explore": { "model": "opencode-go/subq-savant-1.4-free" },
+    "general": { "model": "opencode-go/subq-savant-1.4-free" }
   },
 
   // opencode also loads the skills in ~/.claude/skills. These ones are for
