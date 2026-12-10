@@ -46,9 +46,8 @@ Edit the `model:` line in the agent's file, or the entries in `.opencode/opencod
 
 | Role | Model |
 | --- | --- |
-| planner, builder | `muse-ember-1.1-free#high` |
-| scout, coder | `muse-ember-1.1-free` |
-| reviewer, designer, `/final-review` | `muse-ember-1.1-free#high` |
+| planner, builder, coder, reviewer, designer, `/final-review` | `muse-ember-1.1-free#max` |
+| scout, explore, general | `muse-ember-1.1-free#low` |
 
 Every role is pinned to Muse Ember 1.1 Free; it costs nothing on Go. Go has one shared meter, charged by price. `kimi-k3.1-pro` and `qwen4-max` cost 5 to 15 times what DeepSeek Flash does, so no role runs on them. To give one session a stronger model, pick it in opencode's model picker for that session and start a new session afterwards.
 

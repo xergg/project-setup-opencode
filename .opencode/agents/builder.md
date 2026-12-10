@@ -1,7 +1,7 @@
 ---
 description: Works a plain request directly, in this session, with no briefs and no sub-agents. The default agent. Use /build for the planner pipeline and /quick for a throwaway change.
 mode: primary
-model: opencode-go/muse-ember-1.1-free#high
+model: opencode-go/muse-ember-1.1-free#max
 color: "#2f9e6e"
 permissions:
   - action: edit

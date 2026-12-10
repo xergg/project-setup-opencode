@@ -1,7 +1,7 @@
 ---
 description: Decides what gets built, briefs the coder, and runs the scout, coder and reviewer. The agent to talk to.
 mode: primary
-model: opencode-go/muse-ember-1.1-free#high
+model: opencode-go/muse-ember-1.1-free#max
 color: "#7c5cff"
 permissions:
   - action: edit

@@ -1,7 +1,7 @@
 ---
 description: Builds one brief in its worktree, exactly as written. Returns DONE with check output, or BLOCKED with a question.
 mode: subagent
-model: opencode-go/muse-ember-1.1-free
+model: opencode-go/muse-ember-1.1-free#max
 permissions:
   - action: skill
     resource: "*"

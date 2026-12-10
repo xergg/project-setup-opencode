@@ -14,8 +14,8 @@
   "agents": {
     // Built-in subagents inherit the caller's model unless pinned.
     // Pinned cheap so they never run on the planner's model.
-    "explore": { "model": "opencode-go/muse-ember-1.1-free" },
-    "general": { "model": "opencode-go/muse-ember-1.1-free" }
+    "explore": { "model": "opencode-go/muse-ember-1.1-free#low" },
+    "general": { "model": "opencode-go/muse-ember-1.1-free#low" }
   },
 
   // opencode also loads the skills in ~/.claude/skills. These ones are for
