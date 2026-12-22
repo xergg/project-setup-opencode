@@ -11,6 +11,9 @@
 
   "default_agent": "builder",
 
+  // Ponytail: smallest complete change, plain-language replies. See AGENTS.md.
+  "plugins": ["@dietrichgebert/ponytail"],
+
   "agents": {
     // Built-in subagents inherit the caller's model unless pinned.
     // Pinned cheap so they never run on the planner's model.
