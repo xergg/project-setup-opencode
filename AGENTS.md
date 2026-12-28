@@ -6,7 +6,16 @@ A project's own `AGENTS.md` or `CLAUDE.md` holds what is particular to it: its l
 
 ## Projects
 
+- `alter/`: one git repo — private avatar storage (Rails API + Tauri/SvelteKit app in `api/` and `app/`).
+- `cave/`: one git repo — Rails API and Next.js frontend on PostgreSQL (`api/` and `www/`).
+- `cellar/`: one git repo — private media library on Backblaze B2 (Rails API + Tauri/SvelteKit client).
+- `frutiger-ocean/`: one local git repo with no remote — design spec, research and mockups (`docs/` only).
+- `guita/`: one git repo — shared couple activities, agenda and memories (`api/` and `www/`).
+- `rewind/`: one git repo — private movie and show tracking.
+- `savepoint/`: one git repo — private game tracking.
+- `tankobon/`: one git repo — private anime and manga tracking.
 - `TheRPGClub/`: three repos (`api/`, `www/`, `bot/`) under one folder. Rules in `TheRPGClub/AGENTS.md`.
+- `xergasa/`: git repo at the top folder, with separate `api/`, `www/` and `desktop/` repos nested inside it — personal game-tracking site.
 
 In a session started here, read a project's rules before touching it.
 

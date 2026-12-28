@@ -46,10 +46,11 @@ Edit the `model:` line in the agent's file, or the entries in `.opencode/opencod
 
 | Role | Model |
 | --- | --- |
-| planner, builder, coder, reviewer, designer, `/final-review` | `muse-ember-1.1#max` |
-| scout, explore, general | `muse-ember-1.1#low` |
+| planner, builder, coder, reviewer, orchestrator, `/final-review` | `deepseek-v4.1-flash#max` |
+| scout, explore, general | `deepseek-v4.1-flash#low` |
+| designer | `glm-5.3#max` |
 
-Every role is pinned to Muse Ember 1.1 on Go. Go has one shared meter, charged by price. `kimi-k3.1-pro` and `qwen4-max` cost 5 to 15 times what DeepSeek Flash does, so no role runs on them. To give one session a stronger model, pick it in opencode's model picker for that session and start a new session afterwards.
+Almost every role is pinned to DeepSeek V4.1 Flash on Go; only the designer runs on GLM-5.3, reserved for design work. Go has one shared meter, charged by price: GLM-5.3 costs roughly 7 to 9 times DeepSeek Flash per token, so designer sessions are the expensive ones. To give one session a stronger model, pick it in opencode's model picker for that session and start a new session afterwards.
 
 ## What a change costs
 
@@ -61,7 +62,7 @@ Measured on toy repos on 2026-12-04, from each run's token counts at Go's listed
 | Trivial change through the planner | under 1 cent |
 | `/quick` | under 1 cent |
 
-With every role on DeepSeek V4.1 Flash, Go's limits are $20 per 5 hours, $50 per week and $100 per month; its per-model costs match the listed prices. An earlier reading of $4.00 at 78%, 31% and 15% worked out to about $5, $13 and $27 because the roles then used Kimi and Qwen, whose lower per-model limits fill the shared meter faster. DeepSeek counts at 2× on weekdays from 01:00–04:00 and 06:00–10:00 UTC, so a long morning session (06:00–10:00 in Lisbon in winter) uses the allowance twice as fast. Go Plus doubles the DeepSeek limit to $200 for four times the price, so it is not worth it while every role stays on Flash; use Extra Usage for an occasional overflow.
+With almost every role on DeepSeek V4.1 Flash (the designer excepted, on GLM-5.3), Go's limits are $20 per 5 hours, $50 per week and $100 per month; its per-model costs match the listed prices. An earlier reading of $4.00 at 78%, 31% and 15% worked out to about $5, $13 and $27 because the roles then used Kimi and Qwen, whose lower per-model limits fill the shared meter faster. DeepSeek counts at 2× on weekdays from 01:00–04:00 and 06:00–10:00 UTC, so a long morning session (06:00–10:00 in Lisbon in winter) uses the allowance twice as fast. Go Plus doubles the DeepSeek limit to $200 for four times the price, so it is not worth it while every role stays on Flash; use Extra Usage for an occasional overflow.
 
 The first routing had the planner on Kimi and the designer on Qwen Max. One evening's redesign on a real project then made 451 requests and cost $3.13, about 60% of a 5-hour window and 12% of a month under that mix. Those two roles made a quarter of the requests and were 87% of the cost. On the all-DeepSeek routing the same evening is about 16% of a 5-hour window and 3% of a month. Request size still counts as much as the model: scouts and the designer carried 100,000 to 200,000 tokens of context into every request.
 

@@ -1,7 +1,7 @@
 ---
 description: Designs and redesigns interfaces with the impeccable skill. Shows options for the user to pick before building.
 mode: all
-model: opencode-go/muse-ember-1.1#max
+model: opencode-go/glm-5.3#max
 color: "#e0559b"
 permissions:
   - action: skill
