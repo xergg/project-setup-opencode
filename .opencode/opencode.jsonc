@@ -13,11 +13,28 @@
   // Ponytail: smallest complete change, plain-language replies. See AGENTS.md.
   "plugins": ["@dietrichgebert/ponytail"],
 
+  // Keep the full advertised window; the owner asked for 1M rather than the
+  // 300k cap (see CommandCodeAI/command-code#976 if the gateway rejects long
+  // histories again).
+  "providers": {
+    "commandcode": {
+      "models": {
+        "deepseek/deepseek-v4.1-flash": {
+          "limit": { "context": 1000000, "input": 1000000 },
+        },
+      },
+    },
+  },
+
   "agents": {
     // Built-in subagents inherit the caller's model unless pinned; pinned so
     // they stay on DeepSeek whatever the caller runs.
     "explore": { "model": "commandcode/deepseek/deepseek-v4.1-flash" },
-    "general": { "model": "commandcode/deepseek/deepseek-v4.1-flash" }
+    "general": { "model": "commandcode/deepseek/deepseek-v4.1-flash" },
+
+    // Compaction on Command Code's deepseek-v4.1-flash replays the same long
+    // history the gateway rejects; Flash Fast has a working window there.
+    "compaction": { "model": "commandcode/deepseek/deepseek-v4.1-flash-fast" }
   },
 
   // opencode also loads the skills in ~/.claude/skills. These ones are for
