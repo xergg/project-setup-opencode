@@ -1,7 +1,7 @@
 ---
 description: Finds code and facts. Returns paths, line ranges and exact excerpts. Use it for every search and bulk read.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash#low
+model: commandcode/deepseek/deepseek-v4.1-flash
 permissions:
   - action: edit
     resource: "*"

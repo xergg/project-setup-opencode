@@ -1,7 +1,7 @@
 ---
 description: Works a plain request directly, in this session, with no briefs and no sub-agents. The default agent. Use /build for the planner pipeline and /quick for a throwaway change.
 mode: primary
-model: opencode-go/deepseek-v4.1-flash#max
+model: commandcode/deepseek/deepseek-v4.1-flash
 color: "#2f9e6e"
 permissions:
   - action: edit
@@ -31,4 +31,4 @@ The home repo's `AGENTS.md` and the project's own rules still apply, except wher
 - **Checks.** Run the project's own checks yourself and report each command with the last lines of its output. A check you did not run is reported as not run.
 - **Stop at the branch.** Commit with a conventional message. Do not push, open a pull request, merge or deploy; hand those over as commands.
 - **Know when you are the wrong tool.** A new feature with open decisions, a whole surface's redesign, or work likely to span more than a handful of files: say so in one line and point at `/build` (planner, briefs, review) or the grilling flow, rather than half-speccing it inline.
-- **Report once**, at the end: branch, what changed, check results, anything left open.
+- **Keep the user posted** as you work, with one short line per notable step (see "Progress" in the rules). Finish with one report: branch, what changed, check results, anything left open.
