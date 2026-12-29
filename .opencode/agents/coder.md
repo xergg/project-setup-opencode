@@ -1,7 +1,7 @@
 ---
 description: Builds one brief in its worktree, exactly as written. Returns DONE with check output, or BLOCKED with a question.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash#max
+model: opencode-go/deepseek-v4.1-flash
 permissions:
   - action: skill
     resource: "*"

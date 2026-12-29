@@ -1,7 +1,7 @@
 ---
 description: Fans many tickets out in parallel across independent worktrees/lanes, integrates the branches, fixes conflicts, and merges only when the user explicitly asks. Use for multi-ticket waves; plain single requests stay on builder.
 mode: primary
-model: opencode-go/deepseek-v4.1-flash#max
+model: opencode-go/deepseek-v4.1-flash
 color: "#d97b29"
 permissions:
   - action: edit

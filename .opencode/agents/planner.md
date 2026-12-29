@@ -1,7 +1,7 @@
 ---
 description: Decides what gets built, briefs the coder, and runs the scout, coder and reviewer. The agent to talk to.
 mode: primary
-model: opencode-go/deepseek-v4.1-flash#max
+model: opencode-go/deepseek-v4.1-flash
 color: "#7c5cff"
 permissions:
   - action: edit
