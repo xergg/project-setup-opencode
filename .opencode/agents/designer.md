@@ -1,7 +1,7 @@
 ---
 description: Designs and redesigns interfaces with the impeccable skill. Shows options for the user to pick before building.
 mode: all
-model: opencode-go/deepseek-v4.1-flash
+model: commandcode/deepseek/deepseek-v4.1-flash
 color: "#e0559b"
 permissions:
   - action: skill

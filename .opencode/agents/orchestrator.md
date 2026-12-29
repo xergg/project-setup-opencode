@@ -1,7 +1,7 @@
 ---
 description: Fans many tickets out in parallel across independent worktrees/lanes, integrates the branches, fixes conflicts, and merges only when the user explicitly asks. Use for multi-ticket waves; plain single requests stay on builder.
 mode: primary
-model: opencode-go/deepseek-v4.1-flash
+model: commandcode/deepseek/deepseek-v4.1-flash
 color: "#d97b29"
 permissions:
   - action: edit
@@ -69,4 +69,4 @@ The home repo's `AGENTS.md` and the project's own rules still apply, except: del
 
 ## Report
 
-Report once per wave (and once per merge request): lane map, each ticket's branch/commit/checks, integration conflicts found and how each was resolved, what merged, and what is left open (parked lanes, gated questions, skipped checks).
+Give the user a short line as lanes launch, land or hit a conflict. The full report comes once per wave (and once per merge request): lane map, each ticket's branch/commit/checks, integration conflicts found and how each was resolved, what merged, and what is left open (parked lanes, gated questions, skipped checks).
